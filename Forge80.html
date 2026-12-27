@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>MISSION 80 | 2027 Transformation Dashboard</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-card: #131823;
+    --bg-elevated: #1a2130;
+    --border: #252f45;
+    --text: #eef2f8;
+    --text-muted: #8b98b1;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-dim: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.14);
+    --rose: #fb7185;
+    --rose-dim: rgba(251, 113, 133, 0.14);
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 84px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 14, 20, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #38bdf8, #34d399);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: #0b0e14;
+  }
+  .brand h1 { font-size: 17px; letter-spacing: 0.4px; font-weight: 800; }
+  .brand span { font-size: 11px; color: var(--text-muted); display: block; margin-top: -2px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+  .pill.green { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,.25); }
+  .pill.amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(251,191,36,.25); }
+  .pill.rose { background: var(--rose-dim); color: var(--rose); border-color: rgba(251,113,133,.25); }
+
+  button, .btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 38px;
+  }
+  button:hover { border-color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #07131e;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-danger { color: var(--rose); border-color: rgba(251, 113, 133, 0.35); background: var(--rose-dim); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; min-height: 32px; }
+
+  /* Desktop Nav Tabs */
+  .nav-desktop {
+    max-width: 1200px;
+    margin: 14px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Mobile Bottom Nav */
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(13, 18, 28, 0.96);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px env(safe-area-inset-bottom);
+  }
+  .nav-mobile-inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+  .mob-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 2px;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 8px;
+  }
+  .mob-tab svg { width: 19px; height: 19px; }
+  .mob-tab.active { color: var(--accent); background: var(--accent-dim); }
+
+  /* Main Container */
+  .container { max-width: 1200px; margin: 16px auto; padding: 0 16px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.5px; }
+  .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+  .progress-wrap {
+    height: 8px;
+    background: var(--bg-elevated);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  /* Forms & Inputs */
+  input[type="text"], input[type="number"], select, textarea {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    width: 100%;
+    min-height: 38px;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; align-items: end; }
+  label.field-lbl { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid transparent;
+    margin-bottom: 8px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .check-item:hover { border-color: var(--border); }
+  .check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-item.done { opacity: 0.65; }
+  .check-item.done .check-text { text-decoration: line-through; color: var(--text-muted); }
+  .check-text { font-size: 13px; }
+  .check-text small { display: block; color: var(--text-muted); font-size: 11.5px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--bg-elevated); color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  tr.highlight-row { background: rgba(56, 189, 248, 0.06); }
+  td input { min-height: 34px; padding: 4px 8px; font-size: 12.5px; }
+
+  /* Chart Canvas */
+  .chart-box { position: relative; width: 100%; height: 270px; }
+  canvas { width: 100% !important; height: 100% !important; display: block; }
+
+  /* Filter Bar */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+
+  /* Workout Timer */
+  .timer-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(135deg, #131c2e, #162336);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    transition: all 0.25s ease;
+  }
+  .timer-card.pulse {
+    border-color: var(--green);
+    box-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
+  }
+  .timer-display { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; color: var(--accent); }
+  .ex-row {
+    display: grid;
+    grid-template-columns: 32px 1.8fr 0.7fr 0.7fr 0.6fr;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ex-row:last-child { border-bottom: none; }
+  .ex-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); }
+  .ex-name { font-weight: 600; font-size: 13.5px; }
+  .ex-meta { font-size: 11.5px; color: var(--text-muted); }
+
+  /* Callout */
+  .callout {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-dim);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-dim); }
+  .callout.green { border-left-color: var(--green); background: var(--green-dim); }
+
+  /* Responsive */
+  @media (max-width: 780px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .nav-desktop { display: none; }
+    .nav-mobile { display: block; }
+    .ex-row { grid-template-columns: 28px 1fr 70px 70px; }
+    .ex-row .ex-rpe { display: none; }
+    .hide-mob { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">M80</div>
+      <div>
+        <h1>MISSION 80 | 2027</h1>
+        <span>126.0 kg → 80.0 kg · Lifelong Sustainable Blueprint</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="activePhasePill">Phase 1: Foundation</span>
+      <span class="pill green" id="backupStatusPill">Auto-saved locally</span>
+      <button class="btn-sm" onclick="exportBackup()">Export Backup</button>
+      <button class="btn-sm" onclick="document.getElementById('importFile').click()">Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+    </div>
+  </div>
+</header>
+
+<!-- DESKTOP NAV -->
+<nav class="nav-desktop">
+  <button class="tab-btn active" data-tab="overview">Overview</button>
+  <button class="tab-btn" data-tab="monthly">Monthly Milestones</button>
+  <button class="tab-btn" data-tab="weekly">Weekly Log (W1–W52)</button>
+  <button class="tab-btn" data-tab="workout">Workout Plan (Rolling 5-Day)</button>
+  <button class="tab-btn" data-tab="diet">Diet &amp; Meal Prep</button>
+</nav>
+
+<main class="container">
+
+  <!-- ================= TAB 1: OVERVIEW ================= -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="grid-kpi">
+      <div class="card">
+        <div class="kpi-label">Current Weight</div>
+        <div class="kpi-val" id="kpiCurrentWt">126.0 kg</div>
+        <div class="kpi-sub">Start: 126.0 kg · Target: 80.0 kg</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Total Lost</div>
+        <div class="kpi-val" style="color:var(--green)" id="kpiLost">0.0 kg</div>
+        <div class="kpi-sub" id="kpiPct">0.0% of 46.0 kg goal</div>
+        <div class="progress-wrap"><div class="progress-bar" id="kpiBar" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Remaining to 80 kg</div>
+        <div class="kpi-val" style="color:var(--accent)" id="kpiRem">46.0 kg</div>
+        <div class="kpi-sub" id="kpiDaysLeft">365 days in 2027 plan</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Waist Change</div>
+        <div class="kpi-val" style="color:var(--amber)" id="kpiWaist">-- cm</div>
+        <div class="kpi-sub" id="kpiWaistSub">Log baseline waist on Sunday</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Quick Sunday Check-In -->
+      <div class="card">
+        <div class="card-title">
+          <span>Quick Sunday Weigh-In &amp; Waist Check</span>
+          <span class="pill amber">Weekly Ritual</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+          Weigh in <strong>once a week (Sunday morning, fasted, after restroom)</strong> on the same scale. Pair with navel waist measurement (cm) and sleep average.
+        </p>
+        <div class="form-row">
+          <div>
+            <label class="field-lbl">Week #</label>
+            <select id="qcWeek"></select>
+          </div>
+          <div>
+            <label class="field-lbl">Weight (kg)</label>
+            <input type="number" step="0.1" id="qcWeight" placeholder="e.g. 124.5" />
+          </div>
+          <div>
+            <label class="field-lbl">Waist (cm)</label>
+            <input type="number" step="0.5" id="qcWaist" placeholder="e.g. 122" />
+          </div>
+          <div>
+            <label class="field-lbl">Avg Sleep (hrs)</label>
+            <input type="number" step="0.5" id="qcSleep" placeholder="e.g. 7.0" />
+          </div>
+          <div>
+            <button class="btn-primary" style="width:100%" onclick="saveQuickCheckin()">Save Log</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Rolling Session & Fallback Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Next Rolling Gym Session</span>
+          <span class="pill" id="nextSessionBadge">Session 1</span>
+        </div>
+        <p style="font-size:13px;margin-bottom:10px;" id="nextSessionDesc">
+          <strong>Push (Chest, Shoulders, Triceps) + Cardio</strong> — Works with any rest days. Just do the next session in order.
+        </p>
+        <div class="callout amber" style="margin-bottom:10px;">
+          <strong>"Bad Week" Fallback Mode:</strong><br/>
+          • <em>Sick/Low Energy:</em> Skip gym, hit 5k steps + protein.<br/>
+          • <em>Work Crunch:</em> 3 full-body maintenance sessions.<br/>
+          • <em>Missed Days:</em> Resume next session—never double up.
+        </div>
+        <button class="btn-sm" onclick="switchTab('workout')">Open Workout Tracker →</button>
+      </div>
+    </div>
+
+    <!-- Trajectory Chart -->
+    <div class="card">
+      <div class="card-title">
+        <span>2027 Weight Trajectory (Planned vs. Actual vs. 4-Wk Rolling Avg)</span>
+        <span style="font-size:11px;color:var(--text-muted);font-weight:500;">
+          <span style="color:#38bdf8">● Planned</span> &nbsp;
+          <span style="color:#34d399">● Actual</span> &nbsp;
+          <span style="color:#fbbf24">● Rolling Avg</span>
+        </span>
+      </div>
+      <div class="chart-box"><canvas id="weightChart"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Pre-requisite Checklist -->
+      <div class="card">
+        <div class="card-title">
+          <span>Pre-Requisite Launch Checklist</span>
+          <span class="pill green" id="prereqCount">0 / 6</span>
+        </div>
+        <div id="prereqList"></div>
+      </div>
+
+      <!-- Non-Scale Victories -->
+      <div class="card">
+        <div class="card-title">
+          <span>Non-Scale Victories (NSV Tracker)</span>
+          <span class="pill" id="nsvCount">0 / 6</span>
+        </div>
+        <div id="nsvList"></div>
+      </div>
+    </div>
+
+    <!-- Lab Check Tracker -->
+    <div class="card">
+      <div class="card-title">
+        <span>Quarterly Lab &amp; Lipid Panel Tracker (Cholesterol Watch)</span>
+        <span class="pill amber">4 Whole Eggs/Day + Isabgol</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quarter</th>
+              <th>LDL (mg/dL)</th>
+              <th>HDL (mg/dL)</th>
+              <th>Triglycerides</th>
+              <th>HbA1c (%)</th>
+              <th>BP (mmHg)</th>
+            </tr>
+          </thead>
+          <tbody id="labTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2028+ Lifelong Maintenance Rulebook -->
+    <div class="card">
+      <div class="card-title">
+        <span>2028+ Lifelong Maintenance Rulebook (10-Year Plan)</span>
+        <span class="pill green">Keep It Off Forever</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:0">
+        <div class="callout green" style="margin-bottom:0">
+          <strong>Maintenance Calories (~2,300–2,500 kcal)</strong><br/>
+          Once you hit 80.0 kg in Dec 2027, add ~150 kcal every 2 weeks until scale weight stabilizes around 80 kg while keeping protein at 135–150 g/day.
+        </div>
+        <div class="callout amber" style="margin-bottom:0">
+          <strong>The ±2 kg Red-Flag Rule</strong><br/>
+          Weigh in every Sunday morning for life. If your weight drifts above <strong>82.0 kg</strong>, tighten portions (Phase 3 calories) for 2 weeks immediately—never let 2 kg become 10 kg.
+        </div>
+        <div class="callout" style="margin-bottom:0">
+          <strong>3–4 Day Maintenance Split</strong><br/>
+          When life gets busy after 2027, dropping to <strong>3–4 lifting sessions/week (60 mins)</strong> plus 8k–10k daily steps is plenty to preserve your lean muscle for the next decade.
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:8px;">
+      <button class="btn-danger btn-sm" onclick="resetAllData()">Reset All Data</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: MONTHLY ================= -->
+  <section id="tab-monthly" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>12-Month Transformation Roadmap (Jan – Dec 2027)</span>
+        <span class="pill">4 Phases · Built-In Refeeds</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Phase</th>
+              <th>Target Wt</th>
+              <th>Monthly Loss</th>
+              <th>Calories</th>
+              <th>Protein</th>
+              <th>Steps/Day</th>
+              <th>Milestone / Notes</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: WEEKLY ================= -->
+  <section id="tab-weekly" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Weekly Milestones &amp; Check-In Log (Weeks 1 – 52)</span>
+        <span class="pill" id="weeklyLoggedBadge">0 logged</span>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" data-phase="all" onclick="filterWeeks('all', this)">All (52)</button>
+        <button class="chip" data-phase="1" onclick="filterWeeks('1', this)">Phase 1 (W1–13)</button>
+        <button class="chip" data-phase="2" onclick="filterWeeks('2', this)">Phase 2 (W14–26)</button>
+        <button class="chip" data-phase="3" onclick="filterWeeks('3', this)">Phase 3 (W27–39)</button>
+        <button class="chip" data-phase="4" onclick="filterWeeks('4', this)">Phase 4 (W40–52)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Sunday Date</th>
+              <th>Target (kg)</th>
+              <th>Actual (kg)</th>
+              <th>Diff</th>
+              <th>Waist (cm)</th>
+              <th class="hide-mob">Sleep (hrs)</th>
+              <th class="hide-mob">Notes / Refeed</th>
+            </tr>
+          </thead>
+          <tbody id="weeklyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: WORKOUT ================= -->
+  <section id="tab-workout" class="tab-panel">
+    <!-- Rest Timer -->
+    <div class="timer-card" id="timerCard">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.6px;font-weight:700;">Gym Rest Timer (Offline Audio Alert)</div>
+        <div class="timer-display" id="timerDisplay">01:30</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-sm" onclick="setTimer(60)">60s</button>
+        <button class="btn-sm" onclick="setTimer(90)">90s</button>
+        <button class="btn-sm" onclick="setTimer(120)">120s</button>
+        <button class="btn-primary btn-sm" id="timerToggleBtn" onclick="toggleTimer()">Start</button>
+        <button class="btn-sm" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Rolling Session Picker -->
+    <div class="card">
+      <div class="card-title">
+        <span>Rolling 5-Day Split (90–120 Mins / Session)</span>
+        <button class="btn-primary btn-sm" onclick="completeCurrentSession()">Mark Session Complete →</button>
+      </div>
+      <div class="filter-bar" id="sessionSelector"></div>
+      <div class="callout" id="sessionHeaderInfo"></div>
+
+      <div style="display:grid;grid-template-columns:32px 1.8fr 0.7fr 0.7fr 0.6fr;gap:8px;padding:6px 8px;font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--border);">
+        <div>✓</div><div>Exercise &amp; Sets × Reps</div><div>Weight (kg)</div><div>Reps</div><div class="ex-rpe">Cue</div>
+      </div>
+      <div id="exerciseList"></div>
+
+      <div class="callout green" style="margin-top:14px;margin-bottom:0;" id="cardioBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: DIET ================= -->
+  <section id="tab-diet" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>South Indian Tamil Diet Plan (Cholesterol-Smart)</span>
+        <span class="pill green">4 Whole Eggs/Day · Whey Failsafe</span>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" onclick="selectDietPhase(1, this)">Phase 1 (2,100 kcal)</button>
+        <button class="chip" onclick="selectDietPhase(2, this)">Phase 2 (1,950 kcal)</button>
+        <button class="chip" onclick="selectDietPhase(3, this)">Phase 3 (1,800 kcal)</button>
+        <button class="chip" onclick="selectDietPhase(4, this)">Phase 4 (1,700 kcal)</button>
+      </div>
+
+      <div class="grid-kpi" id="macroCards"></div>
+
+      <div class="grid-3">
+        <div class="callout green" style="margin-bottom:0">
+          <strong>Isabgol (Psyllium Husk) Protocol</strong><br/>
+          Mix <strong>1–2 tsp (5–10 g)</strong> in a tall glass of water <strong>15–20 mins before your heaviest meal</strong> (Lunch or Dinner). Curbs overeating and helps lower LDL cholesterol.
+        </div>
+        <div class="callout amber" style="margin-bottom:0">
+          <strong>Weekly Cheat Meal (Not Cheat Day)</strong><br/>
+          Enjoy <strong>1 planned Cheat Meal/week</strong> (biryani, parotta, dosa, restaurant meal). Keep the other 2 meals that day lean &amp; high-protein so you never erase a week of fat loss.
+        </div>
+        <div class="callout" style="margin-bottom:0">
+          <strong>Whey Failsafe &amp; Oil Cap</strong><br/>
+          Take <strong>1 scoop whey ONLY if</strong> meal prep falls short (25+ g under protein target). Strictly cap added cooking oil at <strong>2–3 tsp/day</strong> (gingelly/olive/mustard).
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Daily Meal Structure</span><span class="pill" id="dietPhaseBadge">Phase 1 Portions</span></div>
+      <div id="mealPlanCards" class="grid-2" style="margin-bottom:0"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>Sunday Meal Prep Checklist</span><span class="pill green" id="prepCount">0 / 6</span></div>
+        <div id="prepChecklist"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>7-Day Raw Grocery Quantities (kg / g)</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Weekly Qty</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Boneless Chicken Breast</td><td><strong>2.1 kg</strong></td><td>~300 g raw/day for Lunch + Dinner</td></tr>
+              <tr><td>Whole Eggs</td><td><strong>28 eggs</strong></td><td>4 whole eggs/day (1 tray + extra)</td></tr>
+              <tr><td>Soya Chunks / Low-Fat Paneer</td><td><strong>350 g / 500 g</strong></td><td>Evening snack &amp; veg dinner swaps</td></tr>
+              <tr><td>Toor / Moong Dal + Sambar Veg</td><td><strong>600 g dal</strong></td><td>Thick daily sambar / kootu</td></tr>
+              <tr><td>Ragi / Oats / Wheat Flour</td><td><strong>1.0 kg</strong></td><td>Idli/dosa batter or phulkas</td></tr>
+              <tr><td>Raw Rice (Ponni / Brown)</td><td><strong>700 g</strong></td><td>Portioned lightly for lunch</td></tr>
+              <tr><td>Isabgol (Psyllium Husk)</td><td><strong>70 g</strong></td><td>5–10 g daily before main meal</td></tr>
+              <tr><td>Poriyal Veggies &amp; Greens</td><td><strong>2.5 kg</strong></td><td>Beans, cabbage, spinach, cucumber</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="nav-mobile">
+  <div class="nav-mobile-inner">
+    <button class="mob-tab active" data-tab="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </button>
+    <button class="mob-tab" data-tab="monthly">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Monthly
+    </button>
+    <button class="mob-tab" data-tab="weekly">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Weekly
+    </button>
+    <button class="mob-tab" data-tab="workout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>
+      Workout
+    </button>
+    <button class="mob-tab" data-tab="diet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+      Diet
+    </button>
+  </div>
+</nav>
+
+<script>
+// ================= DATA DEFINITIONS =================
+const MONTHLY_DATA = [
+  { m: "Jan 2027", phase: 1, target: 120.5, loss: -5.5, cal: 2100, p: 160, steps: "5,000", note: "Form mastery, 20 sessions, baseline labs" },
+  { m: "Feb 2027", phase: 1, target: 115.5, loss: -5.0, cal: 2100, p: 160, steps: "6,000", note: "First 10 kg milestone; energy improves" },
+  { m: "Mar 2027", phase: 1, target: 110.5, loss: -5.0, cal: 2100, p: 160, steps: "7,000", note: "Q1 Check + 1-week refeed/deload (W13)" },
+  { m: "Apr 2027", phase: 2, target: 106.0, loss: -4.5, cal: 1950, p: 160, steps: "7,500", note: "Graduate to heavier progressive overload" },
+  { m: "May 2027", phase: 2, target: 101.5, loss: -4.5, cal: 1950, p: 160, steps: "8,500", note: "Approaching 25 kg lost; chest/shoulder pop" },
+  { m: "Jun 2027", phase: 2, target: 97.5,  loss: -4.0, cal: 1950, p: 160, steps: "9,000", note: "HALFWAY: Under 100 kg! Q2 labs + refeed" },
+  { m: "Jul 2027", phase: 3, target: 94.0,  loss: -3.5, cal: 1800, p: 155, steps: "9,500", note: "Manage fatigue; keep lifting intensity" },
+  { m: "Aug 2027", phase: 3, target: 90.5,  loss: -3.5, cal: 1800, p: 155, steps: "10,000", note: "35+ kg gone; 10k steps feels natural" },
+  { m: "Sep 2027", phase: 3, target: 87.5,  loss: -3.0, cal: 1800, p: 155, steps: "10,000", note: "Q3 Check: Under 90 kg; repeat labs" },
+  { m: "Oct 2027", phase: 4, target: 84.5,  loss: -3.0, cal: 1700, p: 155, steps: "10,000+", note: "Lower belly/waist tightens visibly" },
+  { m: "Nov 2027", phase: 4, target: 82.0,  loss: -2.5, cal: 1700, p: 155, steps: "10,000+", note: "Final polish; clothes down 3–4 sizes" },
+  { m: "Dec 2027", phase: 4, target: 80.0,  loss: -2.0, cal: 1700, p: 155, steps: "10,000+", note: "GOAL HIT: Transition to 2028 maintenance" }
+];
+
+// Generate 52 Weekly Milestones (Sundays in 2027 starting Jan 3, 2027)
+const WEEKLY_TARGETS = [];
+(function buildWeeks() {
+  const start = new Date(2027, 0, 3); // Sun Jan 3 2027
+  let wt = 126.0;
+  for (let w = 1; w <= 52; w++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + (w - 1) * 7);
+    const phase = w <= 13 ? 1 : w <= 26 ? 2 : w <= 39 ? 3 : 4;
+    const drop = phase === 1 ? 1.19 : phase === 2 ? 1.00 : phase === 3 ? 0.77 : 0.58;
+    wt = Math.max(80.0, +(wt - drop).toFixed(1));
+    if (w === 52) wt = 80.0;
+    const refeed = [10, 20, 30, 40].includes(w) ? "Planned Refeed/Deload Week" : "";
+    WEEKLY_TARGETS.push({
+      w, phase,
+      date: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+      target: wt,
+      defaultNote: refeed
+    });
+  }
+})();
+
+const PREREQ_ITEMS = [
+  { id: "p1", text: "Day 1 Baseline Weight (kg) & Waist (cm)", sub: "Fasted Sunday morning at navel level + front/side photos" },
+  { id: "p2", text: "Confirm Baseline Lab Report", sub: "LDL, HDL, Triglycerides, HbA1c, Liver (ALT/AST), BP" },
+  { id: "p3", text: "Lock Weekly Weigh-In Ritual", sub: "Same scale, same flat floor, every Sunday morning" },
+  { id: "p4", text: "Kitchen Prep Gear Ready", sub: "Digital food scale, measuring spoons, airtight meal boxes" },
+  { id: "p5", text: "Stock Isabgol & Backup Whey", sub: "Psyllium husk for satiety/LDL + 1 tub whey as failsafe" },
+  { id: "p6", text: "Gym Bag & Walking Shoes", sub: "Supportive cushioned shoes, 1L bottle, towel, tape measure" }
+];
+
+const NSV_ITEMS = [
+  { id: "n1", text: "First 2 Belt Notches Down", sub: "Visceral fat shrinking faster than scale" },
+  { id: "n2", text: "Completed 20 Gym Sessions", sub: "Foundation habit locked in" },
+  { id: "n3", text: "7+ Hours Consistent Sleep", sub: "Noticeable morning energy boost" },
+  { id: "n4", text: "Climbed 3 Flights Wind-Free", sub: "Cardio engine upgraded" },
+  { id: "n5", text: "Broke Under 100 kg (Halfway)", sub: "Massive health milestone" },
+  { id: "n6", text: "Improved LDL Cholesterol on Labs", sub: "Confirmed cardiovascular win" }
+];
+
+const WORKOUTS = [
+  {
+    id: 1, name: "Session 1 — Push", focus: "Chest, Shoulders, Triceps",
+    info: "Phase 1 (W1–8): Keep 2–3 reps in reserve while learning form. 90–120 min total session.",
+    cardio: "Post-Lift Cardio: 25–35 min incline treadmill walk (speed 4.5–5.0 km/h, gentle 2–4% incline). Outside gym: two 10–15 min post-meal walks.",
+    exercises: [
+      { id: "s1e1", name: "Machine Chest Press", sets: "3 × 10–12", cue: "Controlled" },
+      { id: "s1e2", name: "Seated DB Shoulder Press", sets: "3 × 10–12", cue: "Back supported" },
+      { id: "s1e3", name: "Incline DB or Cable Flyes", sets: "3 × 12", cue: "Full stretch" },
+      { id: "s1e4", name: "Dumbbell Lateral Raises", sets: "3 × 15", cue: "No swing" },
+      { id: "s1e5", name: "Cable Tricep Rope Pushdowns", sets: "3 × 12–15", cue: "Pin elbows" }
+    ]
+  },
+  {
+    id: 2, name: "Session 2 — Pull", focus: "Back, Rear Delts, Biceps",
+    info: "Focus on squeezing shoulder blades together before bending elbows. Protects posture and shoulders.",
+    cardio: "Post-Lift Cardio: 25–35 min stationary bike or elliptical (easy Zone 2 steady pace). Outside gym: two 10–15 min post-meal walks.",
+    exercises: [
+      { id: "s2e1", name: "Lat Pulldown (Wide/Neutral)", sets: "3 × 10–12", cue: "Pull to chest" },
+      { id: "s2e2", name: "Seated Cable Row", sets: "3 × 10–12", cue: "Tall spine" },
+      { id: "s2e3", name: "Chest-Supported DB Row", sets: "3 × 10–12", cue: "No low back" },
+      { id: "s2e4", name: "Cable Face Pulls", sets: "3 × 15", cue: "External rotate" },
+      { id: "s2e5", name: "DB or EZ-Bar Bicep Curls", sets: "3 × 12", cue: "Slow lower" }
+    ]
+  },
+  {
+    id: 3, name: "Session 3 — Lower A", focus: "Quads, Glutes, Core (Joint-Safe)",
+    info: "Phase 1 Swap: Use Box Squats (to bench) & Leg Press instead of deep free-weight squats to protect knees/lower back.",
+    cardio: "Post-Lift Cardio: 20–25 min easy flat/slight-incline walk. Outside gym: two 10–15 min post-meal walks.",
+    exercises: [
+      { id: "s3e1", name: "Box Squat (Bench) / Goblet", sets: "3 × 10–12", cue: "Heels flat" },
+      { id: "s3e2", name: "Leg Press Machine", sets: "3 × 12", cue: "Don't lock knees" },
+      { id: "s3e3", name: "Seated Leg Curl", sets: "3 × 12–15", cue: "Pause at bottom" },
+      { id: "s3e4", name: "Standing / Seated Calf Raises", sets: "3 × 15", cue: "Full range" },
+      { id: "s3e5", name: "Dead Bugs + Plank Hold", sets: "3 × 10 / 30–45s", cue: "Brace core" }
+    ]
+  },
+  {
+    id: 4, name: "Session 4 — Upper", focus: "Posture, Arms & Weak Points",
+    info: "Great balanced upper-body session to preserve shoulder width and arm shape while stripping fat.",
+    cardio: "Post-Lift Cardio: 25–35 min incline treadmill walk (2–4% incline). Outside gym: two 10–15 min post-meal walks.",
+    exercises: [
+      { id: "s4e1", name: "Incline Machine Chest Press", sets: "3 × 10–12", cue: "Smooth tempo" },
+      { id: "s4e2", name: "Single-Arm DB Row", sets: "3 × 10 / arm", cue: "Drive elbow" },
+      { id: "s4e3", name: "Cable Lateral Raise", sets: "3 × 12", cue: "Constant tension" },
+      { id: "s4e4", name: "Hammer Curls", sets: "3 × 12", cue: "Forearm focus" },
+      { id: "s4e5", name: "Overhead Cable Tricep Ext.", sets: "3 × 12", cue: "Stretch long head" }
+    ]
+  },
+  {
+    id: 5, name: "Session 5 — Lower B", focus: "Posterior Chain & Stability",
+    info: "Phase 1 Swap: Keep DB RDLs light while mastering hip hinge. Zero rounding in lower back.",
+    cardio: "Post-Lift Cardio: 20–25 min cycling or brisk flat walk. Outside gym: two 10–15 min post-meal walks.",
+    exercises: [
+      { id: "s5e1", name: "Light DB RDL / Hip Hinge", sets: "3 × 10–12", cue: "Hips back" },
+      { id: "s5e2", name: "Leg Extension Machine", sets: "3 × 12–15", cue: "Squeeze quads" },
+      { id: "s5e3", name: "Glute Bridges / Kickbacks", sets: "3 × 12", cue: "Squeeze top" },
+      { id: "s5e4", name: "Farmer's Carries (Heavy DB)", sets: "3 × 40 sec", cue: "Tall chest" },
+      { id: "s5e5", name: "Pallof Press / Knee Raises", sets: "3 × 12 / side", cue: "Anti-rotation" }
+    ]
+  }
+];
+
+const DIET_PHASES = {
+  1: { cal: "2,100 kcal", p: "160 g", c: "205 g", f: "65 g", rice: "180 g cooked rice / 2.5 phulkas", idli: "2–3 ragi/oats idlis" },
+  2: { cal: "1,950 kcal", p: "160 g", c: "175 g", f: "62 g", rice: "150 g cooked rice / 2 phulkas", idli: "2 ragi/oats idlis" },
+  3: { cal: "1,800 kcal", p: "155 g", c: "150 g", f: "58 g", rice: "120 g cooked rice / 1.5–2 phulkas", idli: "2 small ragi idlis" },
+  4: { cal: "1,700 kcal", p: "155 g", c: "130 g", f: "55 g", rice: "100 g cooked rice / 1.5 phulkas", idli: "1–2 small ragi idlis" }
+};
+
+const PREP_ITEMS = [
+  { id: "mp1", text: "Marinate & Portion 2.1 kg Boneless Chicken Breast", sub: "Tamil Milagu Kozhi (pepper, turmeric, ginger-garlic, curry leaves)" },
+  { id: "mp2", text: "Buy 28+ Whole Eggs (Doctor-Cleared 4/Day)", sub: "Boil a batch for rushed weekday mornings" },
+  { id: "mp3", text: "Prepare Ragi / Oats Idli-Dosa Batter", sub: "Quick high-fiber breakfast base for the week" },
+  { id: "mp4", text: "Batch Cook Thick Dal / Sambar Base", sub: "High-volume, low-oil, pairs with rice or idli" },
+  { id: "mp5", text: "Chop Poriyal Veggies & Kachumber", sub: "Beans, cabbage, spinach, cucumber, tomatoes" },
+  { id: "mp6", text: "Pre-Portion Soya Chunks & Isabgol Jar", sub: "Keep 5–10 g Isabgol visible near dining table" }
+];
+
+// ================= STATE MANAGEMENT =================
+const STORE_KEY = "mission80_2027_v1";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+  weeks: {}, // { 1: { wt, waist, sleep, note } }
+  prereq: {},
+  nsv: {},
+  prep: {},
+  labs: {
+    Q1: { ldl: "", hdl: "", tg: "", hba1c: "", bp: "" },
+    Q2: { ldl: "", hdl: "", tg: "", hba1c: "", bp: "" },
+    Q3: { ldl: "", hdl: "", tg: "", hba1c: "", bp: "" },
+    Q4: { ldl: "", hdl: "", tg: "", hba1c: "", bp: "" }
+  },
+  workout: {
+    nextSession: 1,
+    activeSession: 1,
+    logs: {} // { s1e1: { done, wt, reps } }
+  },
+  dietPhase: 1,
+  weekFilter: "all"
+};
+
+function saveState(msg = "Auto-saved locally") {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  const pill = document.getElementById("backupStatusPill");
+  if (pill) {
+    pill.textContent = msg;
+    setTimeout(() => { pill.textContent = "Auto-saved locally"; }, 2200);
+  }
+}
+
+// ================= NAVIGATION =================
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  document.querySelectorAll(".tab-btn, .mob-tab").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabId);
+  });
+  if (tabId === "overview") drawChart();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".tab-btn, .mob-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// ================= OVERVIEW =================
+function populateWeekDropdown() {
+  const sel = document.getElementById("qcWeek");
+  sel.innerHTML = WEEKLY_TARGETS.map(w => `<option value="${w.w}">W${w.w} (${w.date})</option>`).join("");
+}
+
+function saveQuickCheckin() {
+  const w = document.getElementById("qcWeek").value;
+  const wt = document.getElementById("qcWeight").value;
+  const waist = document.getElementById("qcWaist").value;
+  const sleep = document.getElementById("qcSleep").value;
+  if (!state.weeks[w]) state.weeks[w] = {};
+  if (wt !== "") state.weeks[w].wt = parseFloat(wt);
+  if (waist !== "") state.weeks[w].waist = parseFloat(waist);
+  if (sleep !== "") state.weeks[w].sleep = parseFloat(sleep);
+  saveState("Check-in saved!");
+  document.getElementById("qcWeight").value = "";
+  document.getElementById("qcWaist").value = "";
+  document.getElementById("qcSleep").value = "";
+  renderAll();
+}
+
+function updateKPIs() {
+  const loggedWeeks = Object.keys(state.weeks)
+    .map(Number)
+    .filter(w => typeof state.weeks[w].wt === "number" && !isNaN(state.weeks[w].wt))
+    .sort((a, b) => a - b);
+
+  const curWt = loggedWeeks.length ? state.weeks[loggedWeeks[loggedWeeks.length - 1]].wt : 126.0;
+  const lost = +(126.0 - curWt).toFixed(1);
+  const rem = Math.max(0, +(curWt - 80.0).toFixed(1));
+  const pct = Math.max(0, Math.min(100, +((lost / 46.0) * 100).toFixed(1)));
+
+  document.getElementById("kpiCurrentWt").textContent = curWt.toFixed(1) + " kg";
+  document.getElementById("kpiLost").textContent = (lost > 0 ? "-" : "") + Math.abs(lost).toFixed(1) + " kg";
+  document.getElementById("kpiPct").textContent = pct + "% of 46.0 kg goal";
+  document.getElementById("kpiBar").style.width = pct + "%";
+  document.getElementById("kpiRem").textContent = rem.toFixed(1) + " kg";
+
+  // Waist
+  const waistWeeks = Object.keys(state.weeks)
+    .map(Number)
+    .filter(w => typeof state.weeks[w].waist === "number" && !isNaN(state.weeks[w].waist))
+    .sort((a, b) => a - b);
+  if (waistWeeks.length >= 2) {
+    const firstW = state.weeks[waistWeeks[0]].waist;
+    const lastW = state.weeks[waistWeeks[waistWeeks.length - 1]].waist;
+    const diff = +(lastW - firstW).toFixed(1);
+    document.getElementById("kpiWaist").textContent = (diff > 0 ? "+" : "") + diff + " cm";
+    document.getElementById("kpiWaistSub").textContent = `Latest: ${lastW} cm (Start: ${firstW} cm)`;
+  } else if (waistWeeks.length === 1) {
+    const only = state.weeks[waistWeeks[0]].waist;
+    document.getElementById("kpiWaist").textContent = only + " cm";
+    document.getElementById("kpiWaistSub").textContent = "Baseline logged!";
+  }
+
+  // Active phase badge
+  const latestW = loggedWeeks.length ? loggedWeeks[loggedWeeks.length - 1] : 1;
+  const phaseNum = latestW <= 13 ? 1 : latestW <= 26 ? 2 : latestW <= 39 ? 3 : 4;
+  const pNames = ["", "Phase 1: Foundation", "Phase 2: Visceral Attack", "Phase 3: Metabolic Push", "Phase 4: 80 kg Finish"];
+  document.getElementById("activePhasePill").textContent = pNames[phaseNum];
+  document.getElementById("kpiDaysLeft").textContent = `Week ${latestW} of 52 · ${Math.max(0, 365 - (latestW - 1) * 7)} days left`;
+
+  // Next rolling session
+  const ns = WORKOUTS.find(x => x.id === state.workout.nextSession) || WORKOUTS[0];
+  document.getElementById("nextSessionBadge").textContent = `Session ${ns.id}`;
+  document.getElementById("nextSessionDesc").innerHTML = `<strong>${ns.name} (${ns.focus})</strong> — Ready whenever you walk in.`;
+}
+
+function renderChecklist(containerId, countId, items, stateObj, keyName) {
+  const el = document.getElementById(containerId);
+  let doneCount = 0;
+  el.innerHTML = items.map(it => {
+    const checked = !!stateObj[it.id];
+    if (checked) doneCount++;
+    return `
+      <label class="check-item ${checked ? "done" : ""}">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${keyName}','${it.id}',this.checked)" />
+        <span class="check-text">${it.text}<small>${it.sub}</small></span>
+      </label>`;
+  }).join("");
+  document.getElementById(countId).textContent = `${doneCount} / ${items.length}`;
+}
+
+function toggleCheck(keyName, id, val) {
+  state[keyName][id] = val;
+  saveState();
+  renderAll();
+}
+
+function renderLabs() {
+  const tbody = document.getElementById("labTableBody");
+  tbody.innerHTML = ["Q1", "Q2", "Q3", "Q4"].map(q => {
+    const d = state.labs[q] || {};
+    return `<tr>
+      <td><strong>${q} 2027</strong></td>
+      <td><input type="text" value="${d.ldl || ""}" placeholder="e.g. 110" onchange="updateLab('${q}','ldl',this.value)"/></td>
+      <td><input type="text" value="${d.hdl || ""}" placeholder="e.g. 48" onchange="updateLab('${q}','hdl',this.value)"/></td>
+      <td><input type="text" value="${d.tg || ""}" placeholder="e.g. 135" onchange="updateLab('${q}','tg',this.value)"/></td>
+      <td><input type="text" value="${d.hba1c || ""}" placeholder="e.g. 5.4" onchange="updateLab('${q}','hba1c',this.value)"/></td>
+      <td><input type="text" value="${d.bp || ""}" placeholder="120/80" onchange="updateLab('${q}','bp',this.value)"/></td>
+    </tr>`;
+  }).join("");
+}
+function updateLab(q, field, val) {
+  if (!state.labs[q]) state.labs[q] = {};
+  state.labs[q][field] = val;
+  saveState("Lab updated");
+}
+
+// ================= CHART (Offline Vanilla Canvas) =================
+function drawChart() {
+  const canvas = document.getElementById("weightChart");
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width, H = rect.height;
+  const pad = { top: 20, right: 20, bottom: 28, left: 42 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const minY = 76, maxY = 128;
+  const xOf = w => pad.left + ((w - 1) / 51) * plotW;
+  const yOf = val => pad.top + ((maxY - val) / (maxY - minY)) * plotH;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = "#252f45";
+  ctx.lineWidth = 1;
+  ctx.fillStyle = "#8b98b1";
+  ctx.font = "11px sans-serif";
+  [80, 90, 100, 110, 120, 126].forEach(val => {
+    const y = yOf(val);
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+    ctx.fillText(val + " kg", 2, y + 4);
+  });
+  [1, 13, 26, 39, 52].forEach(w => {
+    const x = xOf(w);
+    ctx.fillText("W" + w, x - 8, H - 8);
+  });
+
+  // Planned line
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  WEEKLY_TARGETS.forEach((wt, i) => {
+    const x = xOf(wt.w), y = yOf(wt.target);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Actual points
+  const actuals = WEEKLY_TARGETS.map(wt => {
+    const entry = state.weeks[wt.w];
+    return (entry && typeof entry.wt === "number" && !isNaN(entry.wt)) ? { w: wt.w, val: entry.wt } : null;
+  }).filter(Boolean);
+
+  if (actuals.length) {
+    ctx.strokeStyle = "#34d399";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    actuals.forEach((pt, i) => {
+      const x = xOf(pt.w), y = yOf(pt.val);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    actuals.forEach(pt => {
+      ctx.fillStyle = "#34d399";
+      ctx.beginPath(); ctx.arc(xOf(pt.w), yOf(pt.val), 4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 4-wk rolling avg
+    if (actuals.length >= 2) {
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      actuals.forEach((pt, i) => {
+        const slice = actuals.slice(Math.max(0, i - 3), i + 1);
+        const avg = slice.reduce((a, b) => a + b.val, 0) / slice.length;
+        const x = xOf(pt.w), y = yOf(avg);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+  }
+}
+
+// ================= MONTHLY TABLE =================
+function renderMonthly() {
+  const tbody = document.getElementById("monthlyTableBody");
+  tbody.innerHTML = MONTHLY_DATA.map((m, idx) => {
+    const endWeek = Math.min(52, Math.round((idx + 1) * 4.33));
+    const entry = state.weeks[endWeek];
+    let status = `<span class="pill">Upcoming</span>`;
+    if (entry && typeof entry.wt === "number") {
+      status = entry.wt <= m.target
+        ? `<span class="pill green">On Target ✓</span>`
+        : `<span class="pill amber">${(entry.wt - m.target).toFixed(1)} kg over</span>`;
+    }
+    return `<tr>
+      <td><strong>${m.m}</strong></td>
+      <td>Phase ${m.phase}</td>
+      <td><strong>${m.target.toFixed(1)} kg</strong></td>
+      <td style="color:var(--green)">${m.loss.toFixed(1)} kg</td>
+      <td>${m.cal} kcal</td>
+      <td>${m.p} g</td>
+      <td>${m.steps}</td>
+      <td style="font-size:12px;color:var(--text-muted)">${m.note}</td>
+      <td>${status}</td>
+    </tr>`;
+  }).join("");
+}
+
+// ================= WEEKLY TABLE =================
+function filterWeeks(phase, btn) {
+  state.weekFilter = phase;
+  btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderWeekly();
+}
+
+function renderWeekly() {
+  const tbody = document.getElementById("weeklyTableBody");
+  let loggedCount = 0;
+  Object.values(state.weeks).forEach(v => { if (typeof v.wt === "number" && !isNaN(v.wt)) loggedCount++; });
+  document.getElementById("weeklyLoggedBadge").textContent = `${loggedCount} / 52 logged`;
+
+  const rows = WEEKLY_TARGETS.filter(w => state.weekFilter === "all" || String(w.phase) === state.weekFilter);
+  tbody.innerHTML = rows.map(w => {
+    const e = state.weeks[w.w] || {};
+    const hasWt = typeof e.wt === "number" && !isNaN(e.wt);
+    const diff = hasWt ? +(e.wt - w.target).toFixed(1) : null;
+    const diffHtml = hasWt
+      ? `<span style="font-weight:700;color:${diff <= 0 ? "var(--green)" : "var(--amber)"}">${diff > 0 ? "+" : ""}${diff}</span>`
+      : `<span style="color:var(--text-muted)">--</span>`;
+    return `<tr class="${w.defaultNote ? "highlight-row" : ""}">
+      <td><strong>W${w.w}</strong></td>
+      <td style="white-space:nowrap;color:var(--text-muted)">${w.date}</td>
+      <td><strong>${w.target.toFixed(1)}</strong></td>
+      <td><input type="number" step="0.1" value="${hasWt ? e.wt : ""}" placeholder="-" onchange="updateWeek(${w.w},'wt',this.value)" /></td>
+      <td>${diffHtml}</td>
+      <td><input type="number" step="0.5" value="${e.waist ?? ""}" placeholder="-" onchange="updateWeek(${w.w},'waist',this.value)" /></td>
+      <td class="hide-mob"><input type="number" step="0.5" value="${e.sleep ?? ""}" placeholder="-" onchange="updateWeek(${w.w},'sleep',this.value)" /></td>
+      <td class="hide-mob"><input type="text" value="${e.note ?? w.defaultNote}" placeholder="Notes" onchange="updateWeek(${w.w},'note',this.value)" /></td>
+    </tr>`;
+  }).join("");
+}
+
+function updateWeek(w, field, val) {
+  if (!state.weeks[w]) state.weeks[w] = {};
+  if (field === "note") state.weeks[w][field] = val;
+  else state.weeks[w][field] = val === "" ? undefined : parseFloat(val);
+  saveState("Week " + w + " saved");
+  updateKPIs();
+  renderMonthly();
+  renderWeekly();
+  drawChart();
+}
+
+// ================= WORKOUT TAB =================
+function renderWorkout() {
+  const sel = document.getElementById("sessionSelector");
+  sel.innerHTML = WORKOUTS.map(s => `
+    <button class="chip ${s.id === state.workout.activeSession ? "active" : ""}" onclick="selectSession(${s.id})">
+      S${s.id}: ${s.name.split("— ")[1]}${s.id === state.workout.nextSession ? " ★" : ""}
+    </button>
+  `).join("");
+
+  const cur = WORKOUTS.find(s => s.id === state.workout.activeSession) || WORKOUTS[0];
+  document.getElementById("sessionHeaderInfo").innerHTML = `<strong>${cur.name} (${cur.focus}):</strong> ${cur.info}`;
+  document.getElementById("cardioBox").innerHTML = `<strong>${cur.cardio}</strong>`;
+
+  const list = document.getElementById("exerciseList");
+  list.innerHTML = cur.exercises.map(ex => {
+    const log = state.workout.logs[ex.id] || {};
+    return `
+      <div class="ex-row">
+        <div><input type="checkbox" ${log.done ? "checked" : ""} onchange="updateEx('${ex.id}','done',this.checked)" /></div>
+        <div>
+          <div class="ex-name" style="${log.done ? "text-decoration:line-through;color:var(--text-muted)" : ""}">${ex.name}</div>
+          <div class="ex-meta">${ex.sets}</div>
+        </div>
+        <div><input type="number" step="0.5" placeholder="kg" value="${log.wt || ""}" onchange="updateEx('${ex.id}','wt',this.value)" /></div>
+        <div><input type="number" placeholder="reps" value="${log.reps || ""}" onchange="updateEx('${ex.id}','reps',this.value)" /></div>
+        <div class="ex-rpe" style="font-size:11px;color:var(--text-muted)">${ex.cue}</div>
+      </div>`;
+  }).join("");
+}
+
+function selectSession(id) {
+  state.workout.activeSession = id;
+  saveState();
+  renderWorkout();
+}
+function updateEx(exId, field, val) {
+  if (!state.workout.logs[exId]) state.workout.logs[exId] = {};
+  state.workout.logs[exId][field] = val;
+  saveState("Set logged");
+  if (field === "done") renderWorkout();
+}
+function completeCurrentSession() {
+  const cur = state.workout.activeSession;
+  const next = cur >= 5 ? 1 : cur + 1;
+  state.workout.nextSession = next;
+  state.workout.activeSession = next;
+  saveState(`Session ${cur} complete! Next: Session ${next}`);
+  renderWorkout();
+  updateKPIs();
+}
+
+// Rest Timer with Offline Web Audio Beep
+let timerSec = 90, timerDefault = 90, timerInt = null;
+function fmtTime(s) {
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+function setTimer(s) {
+  clearInterval(timerInt); timerInt = null;
+  timerDefault = s; timerSec = s;
+  document.getElementById("timerDisplay").textContent = fmtTime(s);
+  document.getElementById("timerToggleBtn").textContent = "Start";
+  document.getElementById("timerCard").classList.remove("pulse");
+}
+function toggleTimer() {
+  const btn = document.getElementById("timerToggleBtn");
+  if (timerInt) {
+    clearInterval(timerInt); timerInt = null;
+    btn.textContent = "Resume";
+  } else {
+    btn.textContent = "Pause";
+    timerInt = setInterval(() => {
+      timerSec--;
+      document.getElementById("timerDisplay").textContent = fmtTime(Math.max(0, timerSec));
+      if (timerSec <= 0) {
+        clearInterval(timerInt); timerInt = null;
+        btn.textContent = "Done!";
+        document.getElementById("timerCard").classList.add("pulse");
+        playBeep();
+      }
+    }, 1000);
+  }
+}
+function resetTimer() { setTimer(timerDefault); }
+function playBeep() {
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.connect(g); g.connect(ac.destination);
+    osc.frequency.value = 880;
+    osc.type = "sine";
+    g.gain.setValueAtTime(0.25, ac.currentTime);
+    osc.start();
+    osc.stop(ac.currentTime + 0.35);
+  } catch (e) {}
+}
+
+// ================= DIET TAB =================
+function selectDietPhase(p, btn) {
+  state.dietPhase = p;
+  btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  saveState();
+  renderDiet();
+}
+
+function renderDiet() {
+  const d = DIET_PHASES[state.dietPhase] || DIET_PHASES[1];
+  document.getElementById("dietPhaseBadge").textContent = `Phase ${state.dietPhase} Portions`;
+  document.getElementById("macroCards").innerHTML = `
+    <div class="card" style="margin-bottom:0"><div class="kpi-label">Daily Calories</div><div class="kpi-val" style="color:var(--accent)">${d.cal}</div></div>
+    <div class="card" style="margin-bottom:0"><div class="kpi-label">Protein Target</div><div class="kpi-val" style="color:var(--green)">${d.p}</div></div>
+    <div class="card" style="margin-bottom:0"><div class="kpi-label">Carbs Target</div><div class="kpi-val">${d.c}</div></div>
+    <div class="card" style="margin-bottom:0"><div class="kpi-label">Healthy Fats</div><div class="kpi-val" style="color:var(--amber)">${d.f}</div></div>
+  `;
+
+  document.getElementById("mealPlanCards").innerHTML = `
+    <div class="card" style="margin-bottom:0;background:var(--bg-elevated)">
+      <div class="card-title" style="margin-bottom:6px"><span>Meal 1 · Breakfast</span><span class="pill green">~32g P</span></div>
+      <p style="font-size:13px;color:var(--text-muted)"><strong>4 whole eggs</strong> (doctor-cleared: boiled/omelette/pepper fry) + ${d.idli} + mint/coriander chutney.</p>
+    </div>
+    <div class="card" style="margin-bottom:0;background:var(--bg-elevated)">
+      <div class="card-title" style="margin-bottom:6px"><span>Meal 2 · Power Lunch</span><span class="pill green">~48g P</span></div>
+      <p style="font-size:13px;color:var(--text-muted)"><strong>150 g (raw) boneless chicken breast</strong> (Milagu Kozhi / grilled) + ${d.rice} + thick dal/sambar + poriyal. <em>(Isabgol 15–20 mins prior)</em></p>
+    </div>
+    <div class="card" style="margin-bottom:0;background:var(--bg-elevated)">
+      <div class="card-title" style="margin-bottom:6px"><span>Meal 3 · Pre/Post-Workout</span><span class="pill green">~25g P</span></div>
+      <p style="font-size:13px;color:var(--text-muted)">50 g boiled soya sundal (mustard, curry leaves, lemon) OR 200 g thick low-fat curd + 1 small fruit.</p>
+    </div>
+    <div class="card" style="margin-bottom:0;background:var(--bg-elevated)">
+      <div class="card-title" style="margin-bottom:6px"><span>Meal 4 · Fat-Loss Dinner</span><span class="pill green">~48–50g P</span></div>
+      <p style="font-size:13px;color:var(--text-muted)"><strong>150 g (raw) grilled/pepper chicken breast</strong> OR 100 g low-fat paneer bhurji + 1–2 wheat/ragi rotis + cucumber/tomato kachumber.</p>
+    </div>
+  `;
+  renderChecklist("prepChecklist", "prepCount", PREP_ITEMS, state.prep, "prep");
+}
+
+// ================= BACKUP / IMPORT / RESET =================
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `mission80_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && parsed.weeks) {
+        state = parsed;
+        saveState("Backup restored!");
+        renderAll();
+      } else alert("Invalid backup file.");
+    } catch { alert("Could not read JSON file."); }
+  };
+  reader.readAsText(file);
+}
+function resetAllData() {
+  if (!confirm("Reset ALL logged weights, workouts, and checklists?")) return;
+  if (!confirm("Final confirmation: This will erase your saved 2027 progress.")) return;
+  localStorage.removeItem(STORE_KEY);
+  location.reload();
+}
+
+// ================= INIT =================
+function renderAll() {
+  updateKPIs();
+  renderChecklist("prereqList", "prereqCount", PREREQ_ITEMS, state.prereq, "prereq");
+  renderChecklist("nsvList", "nsvCount", NSV_ITEMS, state.nsv, "nsv");
+  renderLabs();
+  renderMonthly();
+  renderWeekly();
+  renderWorkout();
+  renderDiet();
+  drawChart();
+}
+window.addEventListener("resize", () => drawChart());
+populateWeekDropdown();
+renderAll();
+</script>
+</body>
+</html>
